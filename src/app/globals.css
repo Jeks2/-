@@ -1,26 +1,49 @@
 @import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-display: "Arial", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-ui: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --bg: #0b0e0e;
+  --panel: #111515;
+  --panel-2: #171b1b;
+  --line: #2b3130;
+  --text: #f3f5ee;
+  --muted: #8f9894;
+  --acid: #b8f500;
+  --cyan: #3fd8ee;
+  --coral: #ff735f;
+  --violet: #a67cff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; background: var(--bg); color: var(--text); }
+body { margin: 0; font-family: var(--font-ui), Arial, sans-serif; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+::selection { background: var(--acid); color: #0b0e0e; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.display { font-family: var(--font-display), Arial, sans-serif; }
+.panel { background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid var(--line); }
+.subtle-grid {
+  background-color: #0e1212;
+  background-image: radial-gradient(#2a3230 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
 }
+.noise::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+}
+.scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar::-webkit-scrollbar-thumb { background: #303736; border-radius: 999px; }
+.react-flow__attribution { display: none; }
+.react-flow__controls { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: none; }
+.react-flow__controls-button { background: #151a19; border-bottom-color: var(--line); fill: #dce2db; }
+.react-flow__controls-button:hover { background: #202725; }
+.react-flow__minimap { background: #101414 !important; border: 1px solid var(--line); border-radius: 10px; }
+.react-flow__edge-path { stroke: #65706c; stroke-width: 1.7; }
+.react-flow__connection-path { stroke: var(--acid); stroke-width: 2; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-width: 900px) {
+  .desktop-only { display: none !important; }
 }
